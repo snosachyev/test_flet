@@ -1,0 +1,24 @@
+services:
+  flet-apk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flet-apk
+    volumes:
+      - ./build:/workspace/build
+      - ./android:/workspace/android
+      - ./docker-data/gradle:/home/flutter/.gradle
+      - ./docker-data/pub-cache:/home/flutter/.pub-cache
+      - ./docker-data/jdk-17:/usr/lib/jvm/java-17-openjdk-amd64
+      - ./docker-data/android-sdk:/home/flutter/android-sdk
+      - ./docker-data/flutter-sdk:/home/flutter/flutter
+      - ./build:/workspace/build
+    environment:
+      - PUB_CACHE=/home/flutter/.pub-cache
+      - GRADLE_USER_HOME=/home/flutter/.gradle
+      - PATH=/home/flutter/.local/bin:$PATH
+      - JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+      - PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:/home/flutter/.local/bin:$PATH
+
+
+    working_dir: /workspace
